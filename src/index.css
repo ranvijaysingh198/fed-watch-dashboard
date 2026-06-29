@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+body {
+  margin: 0;
+  background: #0f172a;
+  color: white;
+  font-family: Inter, sans-serif;
+}
+
+table {
+  border-spacing: 0;
+}
+
+th,
+td {
+  padding: 14px;
+  border-bottom: 1px solid #334155;
+}
+
+tr {
+  transition: 0.25s;
+}
