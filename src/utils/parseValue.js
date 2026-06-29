@@ -1,4 +1,12 @@
-export const parseValue = value => {
+export function parseTimestamp(timestamp) {
+  if (typeof timestamp === 'number') {
+    return new Date(timestamp * 1000);
+  }
+
+  return new Date(timestamp);
+}
+
+export function parseValue(value) {
   if (typeof value === 'number') return value;
 
   const str = value.trim();
@@ -16,4 +24,4 @@ export const parseValue = value => {
   }
 
   return Number(str.replace(/[$,]/g, ''));
-};
+}
