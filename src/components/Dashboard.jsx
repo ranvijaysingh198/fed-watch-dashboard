@@ -36,16 +36,15 @@ const Dashboard = () => {
   }, [data, search]);
 
   return (
-    <div className="min-h-screen bg-slate-900 text-white p-10">
-      <Header />
-
-      <div className="flex justify-between items-center">
-        <SearchBar search={search} setSearch={setSearch} />
-
-        <Toggle showHighlight={showHighlight} setShowHighlight={setShowHighlight} />
+    <div className="min-h-screen bg-[#0B1220] text-gray-100 px-8 py-10">
+      <div className="max-w-7xl mx-auto">
+        <Header />
+        <div className="flex justify-between items-center">
+          <SearchBar search={search} setSearch={setSearch} />
+          <Toggle showHighlight={showHighlight} setShowHighlight={setShowHighlight} />
+        </div>
+        <Table data={filteredData} showHighlight={showHighlight} />
       </div>
-
-      <Table data={filteredData} showHighlight={showHighlight} />
     </div>
   );
 };
