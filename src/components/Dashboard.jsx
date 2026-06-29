@@ -8,7 +8,7 @@ import Toggle from './Toggle';
 import Table from './Table';
 
 import { normalizeData } from '../utils/normalizeData';
-import { addInflationFlag } from '../utils/inflation';
+import { addBusinessLogic } from '../utils/inflation';
 
 const Dashboard = () => {
   const [data, setData] = useState([]);
@@ -21,7 +21,7 @@ const Dashboard = () => {
     const loadData = () => {
       const normalized = normalizeData(sampleData);
 
-      setData(addInflationFlag(normalized));
+      setData(addBusinessLogic(normalized));
     };
 
     loadData();

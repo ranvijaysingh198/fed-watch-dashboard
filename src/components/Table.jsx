@@ -13,7 +13,8 @@ const Table = ({ data, showHighlight }) => {
 
           <th>Value</th>
 
-          <th>Status</th>
+          <th>Change</th>
+          <th>Signal</th>
         </tr>
       </thead>
 

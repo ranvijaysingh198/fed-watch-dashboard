@@ -1,27 +1,40 @@
-export const addInflationFlag = data => {
-  let previous = null;
+export const addBusinessLogic = data => {
+  let previousInflation = null;
 
   return data.map(item => {
-    if (item.category !== 'Inflation') {
-      return {
-        ...item,
-        highlight: false,
-      };
-    }
-
     let highlight = false;
+    let increase = 0;
+    let signal = 'Neutral';
 
-    if (previous) {
-      const percentage = ((item.value - previous.value) / previous.value) * 100;
+    if (item.category === 'Inflation') {
+      if (previousInflation) {
+        increase = ((item.value - previousInflation.value) / previousInflation.value) * 100;
 
-      highlight = percentage > 5;
+        highlight = increase > 5;
+      }
+
+      previousInflation = item;
+
+      signal = highlight ? 'Bad News' : 'Good News';
     }
 
-    previous = item;
+    if (item.category === 'GDP') {
+      signal = 'Good News';
+    }
+
+    if (item.category === 'Employment') {
+      signal = 'Good News';
+    }
+
+    if (item.category === 'Rates') {
+      signal = 'Bad News';
+    }
 
     return {
       ...item,
       highlight,
+      increase: Number(increase.toFixed(2)),
+      signal,
     };
   });
 };
